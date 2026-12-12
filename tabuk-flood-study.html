@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash flood modelling, Tabuk — demonstration study on open data</title>
+<meta name="description" content="Basin delineation, design storms, SCS rainfall-runoff and inundation mapping for the wadi system entering Tabuk, Saudi Arabia, built entirely on open data.">
+<style>
+  :root{--ink:#12222f;--muted:#5b6b7a;--line:#dfe5ea;--accent:#0b3d91;--warn:#a03024;--bg:#fbfcfd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line);background:#fff}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);text-decoration:none}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+  nav a:hover{color:var(--accent)}
+  .hero{padding:46px 0 10px}
+  .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:34px;line-height:1.2;margin:12px 0 10px;letter-spacing:-.01em}
+  .sub{font-size:18px;color:var(--muted);margin:0 0 20px}
+  .banner{border-left:4px solid var(--warn);background:#fdf5f3;padding:14px 18px;margin:26px 0;
+          font-size:14.5px;color:#5a2b25;border-radius:0 4px 4px 0}
+  h2{font-size:22px;margin:44px 0 12px;letter-spacing:-.01em}
+  h3{font-size:16px;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+  .stat b{display:block;font-size:24px;color:var(--accent);letter-spacing:-.02em}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:14.5px;background:#fff}
+  th{background:var(--accent);color:#fff;text-align:left;padding:9px 11px;font-weight:600;font-size:13.5px}
+  td{padding:8px 11px;border-bottom:1px solid var(--line)}
+  tr:nth-child(even) td{background:#f6f9fb}
+  figure{margin:24px 0}
+  figure img{width:100%;border:1px solid var(--line);border-radius:5px;background:#fff}
+  figcaption{font-size:13px;color:var(--muted);margin-top:7px}
+  ul{margin:0 0 16px;padding-left:20px}
+  li{margin-bottom:7px}
+  code{background:#eef2f6;padding:1px 5px;border-radius:3px;font-size:13.5px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 20px;
+       border-radius:5px;font-size:14.5px;font-weight:600;margin:6px 8px 6px 0}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:700px){.two{grid-template-columns:1fr}h1{font-size:27px}}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font-size:13.5px;color:var(--muted)}
+  .ref{font-size:13.5px;color:var(--muted);margin-bottom:9px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="portfolio.html">Mohamed Amir</a>
+  <nav><a href="portfolio.html">Portfolio</a><a href="#results">Results</a><a href="#method">Method</a><a href="#limits">Limits</a></nav>
+</div></header>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Case study · water resources engineering</div>
+  <h1>Flash flood modelling of the Wadi Abu Nashifa system at Tabuk</h1>
+  <p class="sub">From watershed divide to street-level inundation depth, built entirely on open data and open-source Python.</p>
+</div>
+
+<div class="banner">
+  <b>Demonstration study on open data.</b> This work exists to show a complete, reproducible workflow.
+  It is not a design document, not an approved study, and must not be used for engineering design,
+  land-use regulation or emergency planning. The hydrological model is not calibrated against observed
+  flows and the hydraulic model is a one-dimensional approximation.
+</div>
+
+<div class="grid">
+  <div class="stat"><b>1,089 km²</b><span>basin area</span></div>
+  <div class="stat"><b>97 km</b><span>main channel</span></div>
+  <div class="stat"><b>80.4</b><span>area-weighted curve number</span></div>
+  <div class="stat"><b>509 m³/s</b><span>100-year peak discharge</span></div>
+  <div class="stat"><b>10.1 km²</b><span>100-year inundation</span></div>
+</div>
+
+<p>Tabuk sits on a broad alluvial plain at the foot of the Hijaz escarpment. Several wadis drain the
+escarpment, cross the city north-westward and end in the Kaa Sharouraa depression. Documented floods in
+1981, 1988, 2008, 2010, 2012, 2013 and 2016 damaged roads, vehicles and property, and the 2008, 2013 and
+2016 events paralysed the city.</p>
+
+<p>This study takes one of those systems — the channel that enters the built-up area from the south-east —
+and carries it through the full chain: basin delineation, curve numbers, design storms, rainfall-runoff,
+peak discharges and inundation mapping along 33 km of reach through the city.</p>
+
+<h2 id="results">Results</h2>
+
+<table>
+  <tr><th>Return period</th><th>24-h rainfall</th><th>Peak discharge</th><th>Runoff volume</th><th>Inundated area</th><th>Max depth</th></tr>
+  <tr><td>10-year</td><td>25.1 mm</td><td>38 m³/s</td><td>2.4 Mm³</td><td>3.7 km²</td><td>2.5 m</td></tr>
+  <tr><td>25-year</td><td>42.4 mm</td><td>186 m³/s</td><td>10.7 Mm³</td><td>6.8 km²</td><td>3.2 m</td></tr>
+  <tr><td>50-year</td><td>51.0 mm</td><td>294 m³/s</td><td>16.2 Mm³</td><td>8.2 km²</td><td>3.5 m</td></tr>
+  <tr><td>100-year</td><td>65.5 mm</td><td>509 m³/s</td><td>26.8 Mm³</td><td>10.1 km²</td><td>4.0 m</td></tr>
+</table>
+
+<p>The runoff coefficient climbs from 0.09 at the 10-year event to 0.38 at the 100-year event. Below about
+30 mm of 24-hour rainfall almost the entire depth is absorbed by the initial abstraction; the basin only
+starts producing meaningful runoff above that threshold. That threshold behaviour, not the storm size
+alone, is why the peak discharge rises thirteenfold across the range.</p>
+
+<figure>
+  <img src="img/tabuk/fig03_flood.png" alt="Simulated flood depth and extent for the four return periods">
+  <figcaption>Simulated flood depth and extent along the 33 km reach that crosses Tabuk, for the 10-, 25-,
+  50- and 100-year events. The wadi is incised one to three metres below the plain, so the flood widens
+  slowly while it deepens.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/tabuk/fig01_basin.png" alt="Study basin map">
+  <figcaption>The study basin: divide, stream network, outlet and location. Elevation from Copernicus
+  GLO-30, contours at 200 m.</figcaption>
+</figure>
+
+<h2 id="method">Method</h2>
+
+<div class="two">
+<div>
+<h3>Hydrology</h3>
+<ul>
+  <li>Basin delineated on a 90 m DEM with priority-flood fill and D8 routing — 90 m because the plain has a
+  regional gradient of about 1 m/km, comparable to the vertical noise of the 30 m surface.</li>
+  <li>Curve numbers from ESA WorldCover 2021 and SoilGrids texture mapped to hydrologic soil groups,
+  with USDA-NRCS TR-55 Table 2-2 values at antecedent moisture condition II.</li>
+  <li>24-hour design storms for the 10-, 25-, 50- and 100-year events from the published Tabuk station
+  TB001 table, distributed with the SCS Type II pattern.</li>
+  <li>SCS curve number losses with an initial abstraction of 0.2 S, convolved with a dimensionless SCS unit
+  hydrograph; time of concentration from the Giandotti formula.</li>
+</ul>
+</div>
+<div>
+<h3>Hydraulics</h3>
+<ul>
+  <li>HEC-RAS has no Linux build, so the hydraulic step uses an open alternative: Height Above Nearest
+  Drainage (Nobre et al. 2016).</li>
+  <li>Twenty-one reaches of 1.5 km, each with a synthetic rating curve built from the real 30 m
+  cross-sections within 700 m of the centreline.</li>
+  <li>Manning's equation with n = 0.045, normal depth, local reach slope.</li>
+  <li>Depth per cell = stage minus its HAND value, mapped within 600 m of the wadi centreline.</li>
+</ul>
+</div>
+</div>
+
+<figure>
+  <img src="img/tabuk/fig04_xsections.png" alt="Representative cross-sections with modelled water surfaces">
+  <figcaption>Three representative cross-sections with the modelled water surfaces. The wide shallow sheet
+  near the outlet and the narrow deeper channel through the city centre show the two contrasting behaviours
+  along the same reach.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/tabuk/fig05_hydrograph.png" alt="Design storm and outlet hydrographs">
+  <figcaption>The 100-year design storm and the simulated outlet hydrographs for the four return periods.</figcaption>
+</figure>
+
+<h2>Data</h2>
+<p>Every input is open and publicly accessible: Copernicus DEM GLO-30 for terrain, ESA WorldCover 2021 for
+land cover, SoilGrids v2.0 for soil texture, the published Tabuk station TB001 rainfall table for design
+depths, and ERA5-Land daily precipitation as an independent frequency check. The reanalysis gives depths
+40–44 % lower than the station analysis at every return period — the expected behaviour of a 0.1° product
+in an arid, convective setting — so the station table was adopted and the difference carried into the
+limitations.</p>
+
+<h2 id="limits">Limitations</h2>
+<ul>
+  <li><b>No calibration.</b> No observed flow, water level or inundation record was used. The choice of
+  time-of-concentration formula alone moves the 100-year peak between 446 and 952 m³/s.</li>
+  <li><b>DEM resolution.</b> The 30 m surface cannot resolve the shallow wadi channels inside the urban
+  area; a 6-cell smoothing changes the basin area from 1,089 to 1,380 km².</li>
+  <li><b>Soils.</b> Hydrologic soil groups come from a 4 km SoilGrids lattice with 85 valid points, not a
+  soil survey. Shallow rocky slopes that would behave as group D are not represented.</li>
+  <li><b>Rainfall.</b> A single station record ending in 2004, with a synthetic temporal pattern rather
+  than observed storm profiles.</li>
+  <li><b>Hydraulics.</b> One-dimensional normal depth: no backwater, no two-dimensional effects, no
+  bridges, culverts or buildings, no sediment transport.</li>
+  <li><b>Naming.</b> No open vector dataset of wadi names exists for the area; the association with the
+  Wadi Abu Nashifa system rests on published descriptions.</li>
+</ul>
+
+<h2>Get the work</h2>
+<p>
+<a class="btn" href="https://github.com/engamir1/tabuk-flood-study">Code and figures on GitHub</a>
+<a class="btn ghost" href="https://raw.githubusercontent.com/engamir1/tabuk-flood-study/master/report/Tabuk_Flood_Study_Report.pdf">Full report (PDF)</a>
+</p>
+<p style="font-size:14px;color:var(--muted)">The repository contains the full Python pipeline, the figures,
+the intermediate results as JSON and the report. Re-running the chain takes about two minutes on one CPU,
+excluding data downloads.</p>
+
+<h2>References</h2>
+<div class="ref">Abdelkarim, A., Gaber, A.F.D., Youssef, A.M., Pradhan, B. (2019). Flood hazard assessment of the urban area of Tabuk City, Kingdom of Saudi Arabia. <i>Sensors</i> 19(5), 1024.</div>
+<div class="ref">Nobre, A.D. et al. (2016). HAND contour: a new proxy predictor of inundation extent. <i>Hydrological Processes</i> 30(2), 320–333.</div>
+<div class="ref">USDA-NRCS (1986). <i>Urban Hydrology for Small Watersheds</i>, TR-55, 2nd edition.</div>
+<div class="ref">Ewea, H.A., Elfeki, A.M., Al-Amri, N.S. (2016). Development of intensity–duration–frequency curves for the Kingdom of Saudi Arabia. <i>Geomatics, Natural Hazards and Risk</i> 8(2), 570–584.</div>
+<div class="ref">Copernicus DEM GLO-30 — © DLR e.V. 2010-2014 / Airbus DS (2022). ESA WorldCover 2021 v200. SoilGrids v2.0, ISRIC. ERA5-Land via Open-Meteo.</div>
+
+</div>
+
+<footer><div class="wrap">
+  Demonstration study on open data · prepared by Mohamed Amir · December 2026 ·
+  <a href="portfolio.html" style="color:var(--accent)">back to portfolio</a>
+</div></footer>
+
+</body>
+</html>
