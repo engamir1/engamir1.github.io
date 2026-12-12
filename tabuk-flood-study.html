@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flash flood modelling, Tabuk — demonstration study on open data</title>
+<link rel="alternate" hreflang="ar" href="tabuk-flood-study-ar.html">
 <meta name="description" content="Basin delineation, design storms, SCS rainfall-runoff and inundation mapping for the wadi system entering Tabuk, Saudi Arabia, built entirely on open data.">
 <style>
   :root{--ink:#12222f;--muted:#5b6b7a;--line:#dfe5ea;--accent:#0b3d91;--warn:#a03024;--bg:#fbfcfd}
@@ -16,6 +17,7 @@
   .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);text-decoration:none}
   nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
   nav a:hover{color:var(--accent)}
+  nav a.lang{border:1px solid var(--accent);color:var(--accent);padding:4px 12px;border-radius:4px;font-weight:600}
   .hero{padding:46px 0 10px}
   .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
   h1{font-size:34px;line-height:1.2;margin:12px 0 10px;letter-spacing:-.01em}
@@ -52,7 +54,7 @@
 
 <header class="top"><div class="wrap">
   <a class="brand" href="portfolio.html">Mohamed Amir</a>
-  <nav><a href="portfolio.html">Portfolio</a><a href="#results">Results</a><a href="#method">Method</a><a href="#limits">Limits</a></nav>
+  <nav><a href="portfolio.html">Portfolio</a><a href="#results">Results</a><a href="#method">Method</a><a href="#limits">Limits</a><a class="lang" href="tabuk-flood-study-ar.html" lang="ar" hreflang="ar">العربية</a></nav>
 </div></header>
 
 <div class="wrap">
@@ -184,6 +186,7 @@ limitations.</p>
 <p>
 <a class="btn" href="https://github.com/engamir1/tabuk-flood-study">Code and figures on GitHub</a>
 <a class="btn ghost" href="https://raw.githubusercontent.com/engamir1/tabuk-flood-study/master/report/Tabuk_Flood_Study_Report.pdf">Full report (PDF)</a>
+<a class="btn ghost" href="https://raw.githubusercontent.com/engamir1/tabuk-flood-study/master/report/Tabuk_Flood_Study_Report_AR.pdf" lang="ar" hreflang="ar">التقرير بالعربية (PDF)</a>
 </p>
 <p style="font-size:14px;color:var(--muted)">The repository contains the full Python pipeline, the figures,
 the intermediate results as JSON and the report. Re-running the chain takes about two minutes on one CPU,

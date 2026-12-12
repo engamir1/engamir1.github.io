@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمذجة الفيضان المفاجئ في تبوك — دراسة تجريبية على بيانات مفتوحة</title>
+<link rel="alternate" hreflang="en" href="tabuk-flood-study.html">
+<meta name="description" content="تحديد حوض وادي أبو نشيفة في تبوك، وعواصف التصميم، والتحويل من المطر إلى الجريان بمنهج SCS، ورسم امتداد الفيضان، بالكامل على بيانات مفتوحة.">
+<style>
+  :root{--ink:#12222f;--muted:#5b6b7a;--line:#dfe5ea;--accent:#0b3d91;--warn:#a03024;--bg:#fbfcfd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);direction:rtl;text-align:right;
+       font:16.5px/1.85 "Noto Kufi Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line);background:#fff}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .brand{font-weight:700;color:var(--accent);text-decoration:none}
+  nav a{color:var(--muted);text-decoration:none;margin-inline-start:18px;font-size:14px}
+  nav a:hover{color:var(--accent)}
+  nav a.lang{border:1px solid var(--accent);color:var(--accent);padding:4px 12px;border-radius:4px;font-weight:600}
+  .hero{padding:46px 0 10px}
+  .kicker{font-size:12.5px;letter-spacing:.06em;color:var(--accent);font-weight:700}
+  h1{font-size:31px;line-height:1.4;margin:12px 0 10px}
+  .sub{font-size:17px;color:var(--muted);margin:0 0 20px}
+  .banner{border-right:4px solid var(--warn);background:#fdf5f3;padding:14px 18px;margin:26px 0;
+          font-size:15px;color:#5a2b25;border-radius:4px 0 0 4px}
+  h2{font-size:22px;margin:44px 0 12px;color:var(--accent)}
+  h3{font-size:16.5px;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+  .stat b{display:block;font-size:23px;color:var(--accent)}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:15px;background:#fff}
+  th{background:var(--accent);color:#fff;text-align:right;padding:9px 11px;font-weight:600;font-size:13.5px}
+  td{padding:8px 11px;border-bottom:1px solid var(--line)}
+  tr:nth-child(even) td{background:#f6f9fb}
+  figure{margin:24px 0}
+  figure img{width:100%;border:1px solid var(--line);border-radius:5px;background:#fff}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:7px;line-height:1.7}
+  ul{margin:0 0 16px;padding-right:20px;padding-left:0}
+  li{margin-bottom:8px}
+  code{background:#eef2f6;padding:1px 5px;border-radius:3px;font-size:13.5px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 20px;
+       border-radius:5px;font-size:14.5px;font-weight:600;margin:6px 0 6px 8px}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:700px){.two{grid-template-columns:1fr}h1{font-size:25px}}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font-size:13.5px;color:var(--muted)}
+  .ref{font-size:13.5px;color:var(--muted);margin-bottom:9px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="portfolio.html">محمد أمير</a>
+  <nav>
+    <a href="portfolio.html">البورتفوليو</a>
+    <a href="#results">النتائج</a>
+    <a href="#method">المنهجية</a>
+    <a href="#limits">القيود</a>
+    <a class="lang" href="tabuk-flood-study.html" lang="en" hreflang="en">English</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">حالة دراسية · هندسة الموارد المائية</div>
+  <h1>نمذجة الفيضان المفاجئ لمنظومة وادي أبو نشيفة في تبوك</h1>
+  <p class="sub">من خط تقسيم المياه إلى عمق الغمر على مستوى المدينة، بالكامل على بيانات مفتوحة وبـ Python مفتوح المصدر.</p>
+</div>
+
+<div class="banner">
+  <b>دراسة تجريبية على بيانات مفتوحة.</b> الغرض من هذا العمل إظهار سلسلة عمل كاملة وقابلة للتكرار.
+  وهي ليست تصميمًا هندسيًا، وليست دراسة معتمدة، ولا يجوز استخدامها في التصميم أو تنظيم استخدام الأراضي
+  أو خطط الطوارئ. النموذج الهيدرولوجي غير معاير على تصاريف مرصودة، والنموذج الهيدروليكي تقريب أحادي البعد.
+</div>
+
+<div class="grid">
+  <div class="stat"><b>1089 كم²</b><span>مساحة الحوض</span></div>
+  <div class="stat"><b>97 كم</b><span>طول المجرى الرئيسي</span></div>
+  <div class="stat"><b>80.4</b><span>رقم المنحنى الموزون بالمساحة</span></div>
+  <div class="stat"><b>509 م³/ث</b><span>تصرف الذروة لفترة 100 سنة</span></div>
+  <div class="stat"><b>10.1 كم²</b><span>مساحة الغمر لفترة 100 سنة</span></div>
+</div>
+
+<p>تقع تبوك على سهل رسوبي واسع عند سفح الحجاز. تنحدر عدة أودية من السفح، وتعبر المدينة في اتجاه الشمال
+الغربي، وتنتهي في منخفض كاع شرورة. سُجّلت فيضانات موثقة في أعوام 1981 و1988 و2008 و2010 و2012 و2013
+و2016، ألحقت أضرارًا بالطرق والمركبات والممتلكات، وشلّت أحداث 2008 و2013 و2016 المدينة.</p>
+
+<p>تأخذ هذه الدراسة إحدى تلك المنظومات، وهي المجرى الذي يدخل النطاق العمراني من الجنوب الشرقي، وتمضي به
+في السلسلة الكاملة: تحديد الحوض، وأرقام المنحنى، وعواصف التصميم، والتحويل من المطر إلى الجريان، وتصاريف
+الذروة، ورسم امتداد الغمر على طول 33 كيلومترًا داخل المدينة.</p>
+
+<h2 id="results">النتائج</h2>
+
+<table>
+  <tr><th>فترة الرجوع</th><th>مطر 24 ساعة</th><th>تصرف الذروة</th><th>حجم الجريان</th><th>مساحة الغمر</th><th>أقصى عمق</th></tr>
+  <tr><td>10 سنوات</td><td>25.1 مم</td><td>38 م³/ث</td><td>2.4 مليون م³</td><td>3.7 كم²</td><td>2.5 م</td></tr>
+  <tr><td>25 سنة</td><td>42.4 مم</td><td>186 م³/ث</td><td>10.7 مليون م³</td><td>6.8 كم²</td><td>3.2 م</td></tr>
+  <tr><td>50 سنة</td><td>51.0 مم</td><td>294 م³/ث</td><td>16.2 مليون م³</td><td>8.2 كم²</td><td>3.5 م</td></tr>
+  <tr><td>100 سنة</td><td>65.5 مم</td><td>509 م³/ث</td><td>26.8 مليون م³</td><td>10.1 كم²</td><td>4.0 م</td></tr>
+</table>
+
+<p>يرتفع معامل الجريان من 0.09 في حدث العشر سنوات إلى 0.38 في حدث المئة سنة. وتحت نحو 30 مم من المطر في
+24 ساعة يُستهلك معظم العمق في الاقتطاع الأولي، فلا يبدأ الحوض في إنتاج جريان ذي أثر إلا فوق هذا الحد.
+هذا السلوك العتبي، وليس حجم العاصفة وحده، هو سبب ارتفاع تصرف الذروة ثلاثة عشر ضعفًا عبر المدى.</p>
+
+<figure>
+  <img src="img/tabuk/fig03_flood.png" alt="عمق الفيضان وامتداده لفترات الرجوع الأربع">
+  <figcaption>عمق الفيضان وامتداده المحاكى على طول 33 كيلومترًا تعبر المدينة، لفترات 10 و25 و50 و100 سنة.
+  الوادي محفور من متر إلى ثلاثة أمتار تحت السطح، ولذلك يتسع الفيضان ببطء بينما يزداد عمقًا.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/tabuk/fig01_basin.png" alt="خريطة حوض الدراسة">
+  <figcaption>حوض الدراسة: خط تقسيم المياه، والشبكة المائية، والمخرج، والموقع. الارتفاعات من نموذج
+  <span dir="ltr">Copernicus GLO-30</span>، وخطوط الكنتور كل 200 متر.</figcaption>
+</figure>
+
+<h2 id="method">المنهجية</h2>
+
+<div class="two">
+<div>
+<h3>الهيدرولوجيا</h3>
+<ul>
+  <li>تحديد الحوض على نموذج ارتفاع رقمي بدقة 90 مترًا باستخدام <span dir="ltr">priority-flood</span>
+  للتسوية و<span dir="ltr">D8</span> للتوجيه. اختيرت دقة 90 مترًا لأن ميل السهل الإقليمي نحو 1 متر لكل
+  كيلومتر، وهو مقارب للضجيج الرأسي لسطح 30 مترًا.</li>
+  <li>أرقام المنحنى من غطاء أرضي <span dir="ltr">ESA WorldCover 2021</span> ونسيج تربة
+  <span dir="ltr">SoilGrids</span> محوَّلًا إلى مجموعات هيدرولوجية للتربة، بقيم
+  <span dir="ltr">USDA-NRCS TR-55</span> الجدول 2-2 عند حالة الرطوبة السابقة II.</li>
+  <li>عواصف تصميم لمدة 24 ساعة لفترات 10 و25 و50 و100 سنة من جدول محطة تبوك
+  <span dir="ltr">TB001</span> المنشور، موزعة بنمط <span dir="ltr">SCS Type II</span>.</li>
+  <li>فواقد بطريقة <span dir="ltr">SCS-CN</span> باقتطاع أولي 0.2 S، مع الالتفاف بوحدة هيدروجراف
+  لا بعدية، وزمن تركيز من معادلة <span dir="ltr">Giandotti</span>.</li>
+</ul>
+</div>
+<div>
+<h3>الهيدروليكا</h3>
+<ul>
+  <li>لا يوجد إصدار من <span dir="ltr">HEC-RAS</span> يعمل على لينكس، لذلك استُخدم بديل مفتوح:
+  الارتفاع فوق أقرب مصرف <span dir="ltr">(HAND, Nobre et al. 2016)</span>.</li>
+  <li>واحد وعشرون مقطعًا بطول 1.5 كيلومتر، ولكل مقطع منحنى تصنيف صناعي مبني على المقاطع العرضية
+  الحقيقية بدقة 30 مترًا في نطاق 700 متر من محور الوادي.</li>
+  <li>معادلة ماننج بمعامل خشونة <span dir="ltr">n = 0.045</span>، والعمق الطبيعي، وميل المقطع المحلي.</li>
+  <li>العمق في كل خلية = المنسوب ناقص قيمة <span dir="ltr">HAND</span>، مرسومًا في نطاق 600 متر على
+  كل جانب من محور الوادي.</li>
+</ul>
+</div>
+</div>
+
+<figure>
+  <img src="img/tabuk/fig04_xsections.png" alt="مقاطع عرضية تمثيلية مع مناسيب الماء المحاكاة">
+  <figcaption>ثلاثة مقاطع عرضية تمثيلية مع مناسيب الماء المحاكاة. الطبقة العريضة الضحلة قرب المخرج
+  والقناة الأضيق الأعمق داخل وسط المدينة تُظهران سلوكين متباينين على المقطع نفسه.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/tabuk/fig05_hydrograph.png" alt="عاصفة التصميم والهيدروجراف عند المخرج">
+  <figcaption>عاصفة التصميم لفترة 100 سنة والهيدروجراف المحاكى عند المخرج لفترات الرجوع الأربع.</figcaption>
+</figure>
+
+<h2>البيانات</h2>
+<p>كل المدخلات مفتوحة ومتاحة للعموم: نموذج <span dir="ltr">Copernicus DEM GLO-30</span> للتضاريس،
+و<span dir="ltr">ESA WorldCover 2021</span> للغطاء الأرضي، و<span dir="ltr">SoilGrids v2.0</span> لنسيج
+التربة، وجدول أمطار محطة تبوك <span dir="ltr">TB001</span> المنشور لأعماق التصميم، وأمطار
+<span dir="ltr">ERA5-Land</span> اليومية كتحقق مستقل للتكرارية. تعطي إعادة التحليل أعماقًا أقل بنسبة
+40 إلى 44 بالمئة من تحليل المحطة عند كل فترة رجوع، وهو السلوك المتوقع لمنتج بدقة 0.1 درجة في بيئة جافة
+ذات أمطار حملية، ولذلك اعتُمد جدول المحطة، ونُقل الفرق إلى القيود.</p>
+
+<h2 id="limits">القيود</h2>
+<ul>
+  <li><b>عدم وجود معايرة.</b> لم يُستخدم أي تصريف أو منسوب أو سجل غمر مرصود. اختيار صيغة زمن التركيز
+  وحده يحرّك ذروة المئة سنة بين 446 و952 م³/ث.</li>
+  <li><b>دقة نموذج الارتفاع.</b> سطح 30 مترًا لا يستطيع تمثيل قنوات الوادي الضحلة داخل العمران؛ وتنعيم
+  بست خلايا يغيّر مساحة الحوض من 1089 إلى 1380 كم².</li>
+  <li><b>التربة.</b> المجموعات الهيدرولوجية مأخوذة من شبكة <span dir="ltr">SoilGrids</span> بدقة 4 كم
+  وبعدد 85 نقطة صالحة، لا من مسح تربة. المنحدرات الصخرية الضحلة التي تسلك سلوك المجموعة D غير ممثلة.</li>
+  <li><b>الأمطار.</b> سجل محطة واحدة ينتهي عام 2004، مع نمط زمني صناعي لا ملفات عواصف مرصودة.</li>
+  <li><b>الهيدروليكا.</b> عمق طبيعي أحادي البعد: لا رجوع مائي، ولا تأثيرات ثنائية الأبعاد، ولا جسور أو
+  عبارات أو مبانٍ، ولا نقل رواسب.</li>
+  <li><b>التسمية.</b> لا توجد طبقة بيانات متجهية مفتوحة لأسماء الأودية في المنطقة؛ وربط الحوض بمنظومة
+  وادي أبو نشيفة يستند إلى الأوصاف المنشورة.</li>
+</ul>
+
+<h2>الحصول على العمل</h2>
+<p>
+<a class="btn" href="https://github.com/engamir1/tabuk-flood-study">الكود والأشكال على GitHub</a>
+<a class="btn ghost" href="https://raw.githubusercontent.com/engamir1/tabuk-flood-study/master/report/Tabuk_Flood_Study_Report_AR.pdf">التقرير الكامل بالعربية (PDF)</a>
+<a class="btn ghost" href="https://raw.githubusercontent.com/engamir1/tabuk-flood-study/master/report/Tabuk_Flood_Study_Report.pdf" lang="en" hreflang="en">English report (PDF)</a>
+</p>
+<p style="font-size:14px;color:var(--muted)">يحتوي المستودع على سلسلة <span dir="ltr">Python</span> الكاملة،
+والأشكال، والنتائج الوسيطة بصيغة <span dir="ltr">JSON</span>، والتقريرين العربي والإنجليزي. إعادة تشغيل
+السلسلة تستغرق نحو دقيقتين على معالج واحد، عدا تنزيل البيانات.</p>
+
+<h2>المراجع</h2>
+<div class="ref">Abdelkarim, A., Gaber, A.F.D., Youssef, A.M., Pradhan, B. (2019). Flood hazard assessment of the urban area of Tabuk City, Kingdom of Saudi Arabia. <i>Sensors</i> 19(5), 1024.</div>
+<div class="ref">Nobre, A.D. et al. (2016). HAND contour: a new proxy predictor of inundation extent. <i>Hydrological Processes</i> 30(2), 320–333.</div>
+<div class="ref">USDA-NRCS (1986). <i>Urban Hydrology for Small Watersheds</i>, TR-55, 2nd edition.</div>
+<div class="ref">Ewea, H.A., Elfeki, A.M., Al-Amri, N.S. (2016). Development of intensity–duration–frequency curves for the Kingdom of Saudi Arabia. <i>Geomatics, Natural Hazards and Risk</i> 8(2), 570–584.</div>
+<div class="ref">Copernicus DEM GLO-30 — © DLR e.V. 2010-2014 / Airbus DS (2022). ESA WorldCover 2021 v200. SoilGrids v2.0, ISRIC. ERA5-Land via Open-Meteo.</div>
+
+</div>
+
+<footer><div class="wrap">
+  دراسة تجريبية على بيانات مفتوحة · إعداد محمد أمير · ديسمبر 2026 ·
+  <a href="portfolio.html" style="color:var(--accent)">العودة إلى البورتفوليو</a>
+</div></footer>
+
+</body>
+</html>
