@@ -3,267 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نمذجة الفيضان المفاجئ لوادي حام، الفجيرة — دراسة توضيحية على بيانات مفتوحة</title>
-<link rel="alternate" hreflang="en" href="wadi-ham-flood-study.html">
+<title>نمذجة الفيضان المفاجئ لوادي حام، الفجيرة: دراسة توضيحية على بيانات مفتوحة</title>
 <meta name="description" content="رسم الحوض وعواصف التصميم ونمذجة المطر-الجريان وخرائط الغمر لوادي حام في الفجيرة، على بيانات مفتوحة بالكامل.">
-<style>
-:root{--ink:#12222f;--muted:#5b6b7a;--line:#dfe5ea;--accent:#0b3d91;--warn:#a03024;--bg:#fbfcfd}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-     font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:0 22px}
-header.top{border-bottom:1px solid var(--line);background:#fff}
-header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-.brand{font-weight:700;letter-spacing:.02em;color:var(--accent);text-decoration:none}
-nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
-nav a:hover{color:var(--accent)}
-nav a.lang{border:1px solid var(--accent);color:var(--accent);padding:4px 12px;border-radius:4px;font-weight:600}
-.hero{padding:46px 0 10px}
-.kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
-h1{font-size:34px;line-height:1.2;margin:12px 0 10px;letter-spacing:-.01em}
-.sub{font-size:18px;color:var(--muted);margin:0 0 20px}
-.banner{border-left:4px solid var(--warn);background:#fdf5f3;padding:14px 18px;margin:26px 0;
-        font-size:14.5px;color:#5a2b25;border-radius:0 4px 4px 0}
-h2{font-size:22px;margin:44px 0 12px;letter-spacing:-.01em}
-h3{font-size:16px;margin:26px 0 8px}
-p{margin:0 0 14px}
-.grid{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;flex:1 1 150px;min-width:140px}
-.stat b{display:block;font-size:24px;color:var(--accent);letter-spacing:-.02em}
-.stat span{font-size:12.5px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:14.5px;background:#fff}
-th{background:var(--accent);color:#fff;text-align:left;padding:9px 11px;font-weight:600;font-size:13.5px}
-td{padding:8px 11px;border-bottom:1px solid var(--line)}
-tr:nth-child(even) td{background:#f6f9fb}
-figure{margin:24px 0}
-figure img{width:100%;border:1px solid var(--line);border-radius:5px;background:#fff}
-figcaption{font-size:13px;color:var(--muted);margin-top:7px}
-ul{margin:0 0 16px;padding-left:20px}
-li{margin-bottom:7px}
-code{background:#eef2f6;padding:1px 5px;border-radius:3px;font-size:13.5px}
-.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 20px;
-     border-radius:5px;font-size:14.5px;font-weight:600;margin:6px 8px 6px 0}
-.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
-.two{display:flex;flex-wrap:wrap;gap:26px}
-.two>div{flex:1 1 300px}
-@media(max-width:700px){h1{font-size:27px}}
-footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font-size:13.5px;color:var(--muted)}
-.ref{font-size:13.5px;color:var(--muted);margin-bottom:9px}
-/* Arabic edition */
-body.ar{font-family:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-body.ar h1{font-size:31px;line-height:1.35}
-body.ar .banner{border-left:none;border-right:4px solid var(--warn);border-radius:4px 0 0 4px}
-body.ar th{text-align:right}
-body.ar ul{padding-right:20px;padding-left:0}
-body.ar nav a{margin-left:0;margin-right:18px}
-body.ar .kicker{letter-spacing:0}
-
+<link rel="canonical" href="https://engamir1.github.io/wadi-ham-flood-study-ar.html">
+<link rel="alternate" hreflang="ar" href="https://engamir1.github.io/wadi-ham-flood-study-ar.html">
+<link rel="alternate" hreflang="en" href="https://engamir1.github.io/wadi-ham-flood-study.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="فيضانات التصميم لوادي حام في الفجيرة">
+<meta property="og:description" content="حوض جبلي مساحته 205.2 كم² على خليج عمان، من حد الحوض إلى عمق الغمر، على بيانات مفتوحة وبـQGIS وبايثون مع تحقّق في HEC-HMS.">
+<meta property="og:image" content="https://engamir1.github.io/img/wadi/fig03_flood.png">
+<meta property="og:url" content="https://engamir1.github.io/wadi-ham-flood-study-ar.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b3d63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3d63'/%3E%3Cpath d='M5 21c4 0 4-3 8-3s4 3 8 3 4-3 6-3' stroke='%237fc4d4' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M5 14c4 0 4-3 8-3s4 3 8 3 4-3 6-3' stroke='%23b8722c' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"><style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#0d1c26;--ink2:#33475a;--muted:#5d6f7c;--line:#e2e8ee;--line2:#ccd6df;
+  --bg:#f5f7f9;--surface:#fff;--accent:#0b3d63;--accent2:#2f7f95;--soft:#eaf1f7;
+  --sand:#b8722c;--warn:#9a2f22;--warn-bg:#fdf5f3;--radius:12px;
+  --shadow:0 1px 2px rgba(13,28,38,.04),0 10px 30px rgba(13,28,38,.06);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+     font-size:16.5px;line-height:1.66;-webkit-font-smoothing:antialiased}
+.shell{max-width:1140px;margin:0 auto;padding:0 26px}
+a{color:var(--accent)}
+img{max-width:100%}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);
+        backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .shell{display:flex;align-items:center;justify-content:space-between;height:62px;gap:18px}
+.brand{font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em;font-size:16px}
+.brand span{color:var(--muted);font-weight:400}
+nav{display:flex;align-items:center;gap:4px}
+nav a{color:var(--ink2);text-decoration:none;font-size:14px;padding:7px 11px;border-radius:7px}
+nav a:hover{background:var(--soft);color:var(--accent)}
+nav a.lang{border:1px solid var(--line2);font-weight:600;color:var(--accent);margin-inline-start:6px}
+.hero{padding:60px 0 4px}
+.kicker{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;
+        text-transform:uppercase;color:var(--accent);font-weight:600}
+.kicker::before{content:"";width:26px;height:2px;background:var(--accent2);display:block}
+h1{font-size:clamp(30px,4.1vw,50px);line-height:1.1;letter-spacing:-.025em;margin:16px 0 14px;max-width:22ch;font-weight:700}
+.lede{font-size:clamp(17px,1.7vw,20px);color:var(--ink2);max-width:64ch;margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--muted);margin-bottom:34px}
+.meta b{color:var(--ink2);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);
+      border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.kpi{padding:18px 20px 16px;border-inline-end:1px solid var(--line)}
+.kpi:last-child{border-inline-end:none}
+.kpi b{display:block;font-size:clamp(20px,2.3vw,27px);font-weight:700;letter-spacing:-.02em;
+       color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{display:block;font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.35}
+.note{margin:26px 0 0;background:var(--warn-bg);border:1px solid #f0d9d4;
+      border-inline-start:4px solid var(--warn);border-radius:8px;padding:18px 22px;
+      font-size:14.5px;line-height:1.62;color:#5a2b25}
+.note b{display:block;color:var(--warn);margin-bottom:5px;font-size:14px;letter-spacing:.01em}
+.sec{padding-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);
+          padding-bottom:12px;margin-bottom:26px;flex-wrap:wrap}
+.sec-num{font-family:var(--mono);font-size:12.5px;color:var(--accent2);letter-spacing:.08em}
+h2{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.02em;margin:0;font-weight:700;line-height:1.25}
+h3{font-size:17px;margin:34px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 16px;max-width:74ch}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+     padding:14px 14px 6px;box-shadow:var(--shadow);margin:0 0 8px}
+.fig img{display:block;width:100%;height:auto;border-radius:7px;cursor:zoom-in;background:#fff}
+.fig .cap{font-size:13.5px;color:var(--muted);padding:12px 6px 8px;line-height:1.55;max-width:88ch}
+.fig .cap b{color:var(--ink2);font-weight:600}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+          padding:18px 18px 10px;box-shadow:var(--shadow);margin:0 0 10px}
+.chartbox .cap{font-size:13.5px;color:var(--muted);padding:10px 6px 8px;line-height:1.55}
+.chartbox .cap b{color:var(--ink2);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;font-size:13px;color:var(--ink2);padding:2px 6px 8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-inline-end:7px;vertical-align:-1px}
+svg.chart{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans)}
+svg .ax{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+svg .axl{font-size:12.5px;fill:var(--ink2);font-weight:600}
+svg .vl{font-size:12.5px;fill:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+svg .an{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+svg .sand{fill:var(--sand)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+         background:var(--surface);box-shadow:var(--shadow);margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+thead th{background:#f0f4f7;color:var(--ink2);text-align:start;font-weight:600;font-size:12.5px;
+         letter-spacing:.04em;text-transform:uppercase;padding:12px 14px;border-bottom:1px solid var(--line2);white-space:nowrap}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink2)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fafcfd}
+td.hi,tbody tr.key td{background:var(--soft);color:var(--ink);font-weight:600}
+.tcap{font-size:13.5px;color:var(--muted);margin:0 0 34px;padding-inline-start:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card h4{margin:0 0 12px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);font-weight:700}
+.card ul{margin:0;padding-inline-start:18px;color:var(--ink2);font-size:15px}
+.card li{margin-bottom:10px;line-height:1.6}
+.card li:last-child{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 22px}
+.chips span{border:1px solid var(--line2);background:var(--surface);border-radius:999px;
+            padding:6px 14px;font-size:13px;color:var(--ink2)}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.limit{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;
+       border-inline-start:3px solid var(--warn);box-shadow:var(--shadow)}
+.limit b{display:block;color:var(--warn);font-size:14px;margin-bottom:6px}
+.limit p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.6;max-width:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 4px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:14.5px;
+     padding:12px 20px;border-radius:9px;background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.btn:hover{background:#0a3454}
+.btn.ghost{background:var(--surface);color:var(--accent);border-color:var(--line2)}
+.btn.ghost:hover{background:var(--soft);border-color:var(--accent2)}
+.refs{font-size:13.5px;color:var(--muted);max-width:80ch}
+.refs p{margin:0 0 11px;padding-inline-start:20px;text-indent:-20px}
+code{font-family:var(--mono);font-size:13px;background:#eef2f6;padding:1.5px 5px;border-radius:4px;color:var(--ink2)}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:26px 0 46px;font-size:13.5px;color:var(--muted)}
+footer .shell{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.lb{position:fixed;inset:0;background:rgba(9,18,25,.92);z-index:99;display:flex;align-items:center;
+    justify-content:center;padding:26px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb .x{position:absolute;top:14px;inset-inline-end:20px;background:none;border:0;color:#fff;
+       font-size:30px;line-height:1;cursor:pointer;opacity:.75}
+@media(max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi{border-bottom:1px solid var(--line)}
+  .grid2{grid-template-columns:1fr}
+  nav a:not(.lang){display:none}
+  h1{max-width:none}
+}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.kpi{border-inline-end:none}}
+@media print{
+  .topbar,.lb,.cta{display:none}
+  body{background:#fff;font-size:11pt}
+  .sec{padding-top:26px}
+  .fig,.chartbox,.card,.limit{box-shadow:none;break-inside:avoid}
+}
+/* ---------- Arabic edition ---------- */
+html[dir="rtl"] body{font-family:'IBM Plex Sans Arabic','Noto Sans Arabic',var(--sans);line-height:1.9}
+html[dir="rtl"] h1{letter-spacing:0;line-height:1.34;font-weight:700;max-width:26ch}
+html[dir="rtl"] h2{letter-spacing:0;line-height:1.4}
+html[dir="rtl"] h3{letter-spacing:0}
+html[dir="rtl"] .lede{line-height:1.85}
+html[dir="rtl"] .kicker{letter-spacing:0;font-size:12.5px}
+html[dir="rtl"] .kpi b{letter-spacing:0}
+html[dir="rtl"] .kpi span{line-height:1.5}
+html[dir="rtl"] .fig .cap,html[dir="rtl"] .chartbox .cap,html[dir="rtl"] .tcap{line-height:1.75}
+html[dir="rtl"] .card h4{letter-spacing:0}
+html[dir="rtl"] .limit p,html[dir="rtl"] .card li{line-height:1.8}
+html[dir="rtl"] svg text{font-family:'IBM Plex Sans Arabic',var(--sans)}
+html[dir="rtl"] svg .ax,html[dir="rtl"] svg .axl{font-size:12.5px}
+html[dir="rtl"] thead th{letter-spacing:0;text-transform:none;font-size:13px}
+html[dir="rtl"] code{direction:ltr;unicode-bidi:isolate;display:inline-block}
+html[dir="rtl"] .refs p{text-indent:0;padding-inline-start:0;padding-inline-end:20px}
+.num{font-variant-numeric:tabular-nums}
 </style>
 </head>
-<body class="ar">
-
-<header class="top"><div class="wrap">
-  <a class="brand" href="portfolio.html">محمد أمير</a>
-  <nav><a href="portfolio.html">الأعمال</a><a href="#results">النتائج</a><a href="#method">المنهجية</a><a href="#limits">الحدود</a><a class="lang" href="wadi-ham-flood-study.html" lang="en" hreflang="en">English</a></nav>
-</div></header>
-
-<div class="wrap">
-
-<div class="hero">
-  <div class="kicker">دراسة حالة · هندسة الموارد المائية</div>
-  <h1>نمذجة الفيضان المفاجئ لوادي حام في الفجيرة</h1>
-  <p class="sub">وادٍ جبلي شديد الانحدار على خليج عمان، من حد الحوض إلى عمق الغمر، على بيانات مفتوحة
-  وبايثون مفتوح المصدر.</p>
-</div>
-
-<div class="banner">
-  <p style="margin:0 0 8px 0"><b>دراسة توضيحية على بيانات مفتوحة.</b></p>
-  <p style="margin:0 0 8px 0">هذا العمل موجود لإظهار سلسلة عمل كاملة قابلة لإعادة الإنتاج. وهو ليس
-  مستند تصميم ولا دراسة معتمدة، ولا يجوز استخدامه في التصميم الهندسي أو تنظيم استخدام الأراضي أو
-  تشغيل السدود أو التخطيط للطوارئ.</p>
-  <p style="margin:0">النموذج الهيدرولوجي غير معاير على تصريفات مرصودة، والسدان الموجودان على الوادي
-  غير ممثلين، والنموذج الهيدروليكي أحادي البعد.</p>
-</div>
-
-<div class="grid">
-  <div class="stat"><b>205.2 كم2</b><span>مساحة الحوض</span></div>
-  <div class="stat"><b>43.9 كم</b><span>طول المجرى الرئيسي</span></div>
-  <div class="stat"><b>59.6</b><span>رقم المنحنى الموزون بالمساحة</span></div>
-  <div class="stat"><b>225 م3/ث</b><span>ذروة 100 سنة (92&ndash;408 حسب الطريقة)</span></div>
-  <div class="stat"><b>5.2 كم2</b><span>المساحة المغمورة لدورة 100 سنة</span></div>
-</div>
-
-<p>يصرّف وادي حام السفوح الغربية لجبال الحجر ليصل إلى خليج عمان عند الفجيرة. وهو من أكبر أودية
-الإمارات العربية المتحدة، ويمتد نحو 30 كم من مصافي إلى السد الواقع فوق المدينة.
-ويقع على الوادي سدان للتغذية الجوفية، سد وادي حام (16B) وسد حام (16C)، وكلاهما مرصود في خرائط
-الشوارع المفتوحة.</p>
-
-<p>الحوض شديد الانحدار: 1,101 م فرق منسوب على 205.2 كم²، ومتوسط ميل 0.28 م/م، ومجرى رئيسي طوله 43.9 كم ينزل من
-1,111 م إلى السهل الساحلي. وهذا هو الإعداد الهيدرولوجي المعاكس للسهل الفيضي المنخفض في دراسة تبوك السابقة،
-وهو سبب نشر هذه الدراسة. وقد وقعت عاصفة أبريل 2024 على هذا الساحل: تُظهر إعادة تحليل ERA5 المستخدمة هنا
-63.9 مم في 24 ساعة عند الفجيرة يوم 16 أبريل 2024، وأكبر مجموع في السجل الممتد 44 سنة عند هذه النقطة
-126.6 مم.</p>
-
-<h2 id="results">النتائج</h2>
-
-<table>
-  <tr><th>دورة الرجوع</th><th>مطر 24 ساعة</th><th>ذروة التصريف</th><th>حجم الجريان</th><th>المساحة المغمورة</th><th>أقصى عمق</th></tr>
-  <tr><td>10 سنة</td><td>52.6 مم</td><td>14 م³/ث</td><td>0.4 مليون م³</td><td>3.5 كم²</td><td>0.5 م</td></tr>
-  <tr><td>25 سنة</td><td>76.1 مم</td><td>44 م³/ث</td><td>1.7 مليون م³</td><td>4.1 كم²</td><td>0.9 م</td></tr>
-  <tr><td>50 سنة</td><td>97.8 مم</td><td>112 م³/ث</td><td>3.5 مليون م³</td><td>4.6 كم²</td><td>1.6 م</td></tr>
-  <tr><td>100 سنة</td><td>123.7 مم</td><td>225 م³/ث</td><td>6.3 مليون م³</td><td>5.2 كم²</td><td>2.1 م</td></tr>
-</table>
-
-<h3 id="hms">تحقّق مقابل HEC-HMS</h3>
-
-<p>السلسلة أعلاه مكتوبة ببايثون. وللتحقق من خطوة المطر إلى الهيدروغراف في برنامج يستطيع المراجع فتحه،
-شُغِّلت عواصف التصميم نفسها في HEC-HMS 4.14 (البناء الرسمي لنظام لينكس). يُغذّى HEC-HMS بهيدروغراف
-الفائض من طريقة رقم المنحنى نفسه، واحداً لكل حوض فرعي ولكل فترة عودة، مع ضبط طريقة الفواقد على None،
-فيكون الجريان الداخل إليه هو بالضبط الجريان الذي أنتجته طريقة رقم المنحنى. ولا يختلف المحركان إلا في
-الهيدروغراف الوحدوي: لابعدي SCS في بايثون، وكلارك في HEC-HMS مع زمن تركيز من جياندوتي ومعامل خزن
-يساوي 0.5 Tc.</p>
-
-<table>
-  <tr><th>فترة العودة</th><th>بايثون SCS</th><th>‏HEC-HMS كلارك</th><th>الفرق</th><th>الحجم، بايثون</th><th>الحجم، HEC-HMS</th></tr>
-  <tr><td>10 سنوات</td><td>13.7 م3/ث</td><td>13.8 م3/ث</td><td>+0.7%</td><td>0.36 مليون م3</td><td>0.41 مليون م3</td></tr>
-  <tr><td>25 سنة</td><td>43.9 م3/ث</td><td>48.5 م3/ث</td><td>+10.5%</td><td>1.67 مليون م3</td><td>1.73 مليون م3</td></tr>
-  <tr><td>50 سنة</td><td>112.1 م3/ث</td><td>118.5 م3/ث</td><td>+5.7%</td><td>3.51 مليون م3</td><td>3.55 مليون م3</td></tr>
-  <tr><td>100 سنة</td><td>224.9 م3/ث</td><td>233.2 م3/ث</td><td>+3.7%</td><td>6.27 مليون م3</td><td>6.29 مليون م3</td></tr>
-</table>
-
-<p>تتفق الأحجام داخل 2 في المئة، وهذا لازم لأن مطر الفائض هو المدخل نفسه لكلا المحركين. وما يختبره
-التحقق هو التحويل: على جريان متطابق يعطي هيدروغراف كلارك الوحدوي ذروة أعلى من الهيدروغراف اللابعدي
-لـ SCS بنسبة تتراوح بين 0.7 و10.5 في المئة، وتضيق الفجوة مع كبر الحدث. فهو تحقّق من التحويل، لا تحقّق
-مستقل من السلسلة كلها.</p>
-
-<p>شغّل HEC-HMS طريقة كلارك بدل الهيدروغراف الوحدوي لـ SCS لأن بنود طريقة SCS لا تبقى عند كتابتها في
-ملف حوضه خارج واجهة البرنامج نفسه؛ وبدل التحايل على ذلك بتحرير الملف يدوياً، نُقلت المعاملات من رقم
-المنحنى نفسه وزمن التركيز نفسه، فيبقى التحقق ذا معنى. وملفات المشروع ونماذج الحوض والأرصاد والتحكم
-وسجلات HEC نفسها في المستودع تحت <code>hms/WadiHam/</code>.</p>
-
-<h3 id="software">أي برنامج أنتج أي رقم</h3>
-
-<p>تهيئة نموذج الارتفاع وملء المنخفضات واتجاهات الجريان وشبكة الميل تأتي من QGIS 4.2.2
-(<code>qgis_process</code>، خوارزميات أصلية)، وملف المشروع وسجل المعالجة في <code>qgis/</code>. أما رسم
-الحوض وشبكة أرقام المنحنى ومطابقة القيم العظمى وخطوة الغمر فهي بايثون، ومعلَّمة كذلك لأن بناء QGIS
-المستخدم هنا لا يعرض خوارزمية تراكم الجريان. وتأتي ذروة التصريف من المحركين أعلاه. ولا يوجد تشغيل
-لـ HEC-RAS: لا يتوفر بناء لينكس منه هنا، لذا فمساحة الغمر حساب تضاريسي كما يقول البند 6.</p>
-
-<p>يرتفع معامل الجريان من 0.03 عند حدث 10 سنوات إلى 0.25 عند حدث 100 سنة. وتحت نحو 34 مم من مطر 24 ساعة
-يأخذ الاقتراح الأولي العاصفة كلها، فينتج حوض مساحته 205.2 كم² ماءً قليلاً جداً عند دورة 10 سنوات. ثم ترتفع
-الذروة 16 ضعفاً عبر المدى، مدفوعةً بهذه العتبة لا بعمق العاصفة وحده.</p>
-
-<figure>
-  <img src="img/wadi/fig03_flood.png" alt="عمق الفيضان وامتداده لحدث 100 سنة مع ثلاث تكبيرات">
-  <figcaption>عمق الفيضان وامتداده لحدث 100 سنة، مع ثلاث تكبيرات على طول الوادي، والمساحة المغمورة مقابل
-  دورة الرجوع. الوادي محفور في تضاريس شديدة الانحدار، فيبقى الفيضان داخل ممر ضيق ويزداد عمقاً بدل أن
-  ينتشر.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/wadi/fig01_basin.png" alt="خريطة حوض الدراسة">
-  <figcaption>حوض الدراسة: حد الحوض وشبكة التصريف والمخرج والسدان وخط منتصف الوادي من خرائط الشوارع
-  المفتوحة. الارتفاعات من Copernicus GLO-30.</figcaption>
-</figure>
-
-<h2 id="method">المنهجية</h2>
-
-<div class="two">
-<div>
-<h3>الهيدرولوجيا</h3>
-<ul>
-  <li>رسم الحوض على نموذج ارتفاع 90 م بملء الأولوية وتوجيه D8، وأخذ المساحة من مضلع UTM 40N لا من عدد
-  الخلايا، لأن الحد المتدرج للشبكة يبالغ في المساحة على التضاريس المنحدرة.</li>
-  <li>أرقام المنحنى من ESA WorldCover 2021 وقوام SoilGrids محوّلاً إلى مجموعات تربة هيدرولوجية، مع قيم
-  جدول TR-55 رقم 2-2 عند حالة رطوبة سابقة II.</li>
-  <li>أعماق 24 ساعة العظمى سنوياً على مدى 44 سنة من منتجين مستقلين — ERA5 وMERRA-2 — مطابقة بتوزيع
-  القيم المتطرفة المعمم، ثم موزعة بنمط SCS من النوع الثاني.</li>
-  <li>فواقد رقم المنحنى مع اقتراح أولي 0.2 S، تُدمج مع الهيدروغراف الوحدوي اللابعدي لـ SCS، وزمن التركيز
-  من جياندوتي.</li>
-</ul>
-</div>
-<div>
-<h3>الهيدروليكا</h3>
-<ul>
-  <li>لا يتوفر بناء صالح لـ HEC-RAS هنا، لذا يعتمد الجزء الهيدروليكي على بديل مفتوح: الارتفاع فوق أقرب
-  مجرى (HAND، نوبري وآخرون 2016).</li>
-  <li>41 مقطعاً طول كل منها 1.2 كم على 49.5 كم من المجرى، ولكل مقطع منحنى تصنيف تركيبي من مقطع عرضي حقيقي
-  بدقة 30 م عمودي على الوادي ومحدود بأرض الوادي.</li>
-  <li>معادلة مانينغ عند n = 0.045، وعمق نظامي، وميل المقطع المحلي.</li>
-  <li>العمق في كل خلية = منسوب الماء ناقص قيمة HAND، داخل 600 م من خط المنتصف.</li>
-</ul>
-</div>
-</div>
-
-<figure>
-  <img src="img/wadi/fig02_cn.png" alt="الغطاء الأرضي وأرقام المنحنى في الحوض">
-  <figcaption>الغطاء الأرضي وشبكة أرقام المنحنى الناتجة. الحوض 95.04% عارٍ أو متفرق و3.53% مبني، على تربة
-  72.47% مجموعة A و27.53% مجموعة B، ولهذا رقم المنحنى الموزون بالمساحة 59.6 فقط.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/wadi/fig04_xsections.png" alt="مقاطع عرضية تمثيلية مع مناسيب الماء المحاكاة">
-  <figcaption>ثلاثة مقاطع عرضية تمثيلية مع مناسيب الماء المحاكاة. المقطع الضيق في أعالي الجبال والمقطع
-  العريض الضحل على السهل الساحلي يتصرفان تصرفاً مختلفاً جداً تحت التصريف نفسه.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/wadi/fig05_hydrograph.png" alt="عواصف التصميم والهيدروغرافات للمنتجين">
-  <figcaption>الهيدروغرافات المحاكاة عند المخرج لدورات الرجوع الأربع من منتجي الأمطار. الفرق بين
-  المنتجين أكبر من أي خيار داخل النموذج الهيدرولوجي.</figcaption>
-</figure>
-
-<h2>البيانات</h2>
-<p>كل مدخل مفتوح ولا يحتاج مفتاحاً: Copernicus DEM GLO-30 للتضاريس، وESA WorldCover 2021 للغطاء الأرضي،
-وSoilGrids v2.0 لقوام التربة، ومطر ERA5 وMERRA-2 اليومي من أرشيف Open-Meteo وواجهة NASA POWER، وخرائط
-الشوارع المفتوحة لمسار الوادي والسدود. لا شيء مشترى أو مرخّص.</p>
-
-<p>المساحة المنشورة لوادي حام 221.11 كم² (حمودة وآخرون 2023). والمساحة المرسومة هنا 205.2 كم² أصغر بنسبة
-7%، وهو حجم الفرق المتوقع بين رسمي D8 على نموذجي ارتفاع مختلفين.</p>
-
-<h2 id="limits">الحدود</h2>
-<ul>
-  <li><b>لا معايرة.</b> لم يُستخدم أي سجل مرصود للتصريف أو المنسوب أو الغمر. واختيار رقم المنحنى يحرّك
-  ذروة 100 سنة من 225 إلى 408 م³/ث، واختيار صيغة زمن التركيز من 187 إلى 92 م³/ث — وكلاهما أكبر من الفرق بين
-  منتجي الأمطار.</li>
-  <li><b>السدود غير ممثلة.</b> لا تتوفر بيانات عامة لمناسيب هدارات السدين أو منحنيات سعتهما أو قواعد
-  تشغيلهما، فعاملا كأنهما يمرران الفيضان كاملاً. وبذلك تكون الذروات والمساحات أدناهما متحفظة، والتخميد
-  الفعلي غير معروف.</li>
-  <li><b>مطر من إعادة التحليل.</b> ERA5 وMERRA-2 نموذجان شبكيان لا محطات، وكلاهما يملّس الخلايا الحملية.
-  وعاصفة أبريل 2024 تُظهر الحجم: 63.9 مم في خلية ERA5 مقابل مبالغ أكبر كثيراً على الأرض. والأعماق هنا
-  مرجحة لأن تكون منخفضة في أشد الأحداث.</li>
-  <li><b>مدة واحدة.</b> لا تُقيَّم إلا عواصف 24 ساعة، والفيضانات المفاجئة في جبال الحجر تأتي من عواصف من
-  ساعات قليلة، والمدة الأقصر ترفع الذروة.</li>
-  <li><b>التربة.</b> مجموعات التربة من شبكة SoilGrids بدقة 250 م لا من مسح تربة. والسفوح الصخرية الضحلة
-  التي تسلك كمجموعة D غير ممثلة، ولهذا رقم المنحنى منخفض.</li>
-  <li><b>الهيدروليكا.</b> عمق نظامي أحادي البعد: لا تأثير رجوع ولا تأثيرات ثنائية البعد ولا جسور أو عبارات
-  أو مبانٍ ولا نقل رواسب. وطريقة HAND تقلل انتشار الماء على المراوح المنبسطة.</li>
-  <li><b>الدقة.</b> لا يستطيع نموذج 30 م تمثيل مجرى عرضه أمتار قليلة، فالعمق والامتداد تقريبيان بحدود بضع
-  خلايا.</li>
-</ul>
-
-<h2>الحصول على العمل</h2>
-<p>
-<a class="btn" href="https://github.com/engamir1/wadi-ham-flood-study">الكود والأشكال على GitHub</a>
-<a class="btn ghost" href="https://raw.githubusercontent.com/engamir1/wadi-ham-flood-study/main/report/Wadi_Ham_Flood_Study_Report_AR.pdf">التقرير الكامل بالعربية (PDF)</a>
-<a class="btn ghost" href="https://raw.githubusercontent.com/engamir1/wadi-ham-flood-study/main/report/Wadi_Ham_Flood_Study_Report.pdf" lang="en" hreflang="en">Report in English (PDF)</a>
-</p>
-<p style="font-size:14px;color:var(--muted)">يحتوي المستودع على سلسلة بايثون الكاملة، والأشكال الخمسة،
-والنتائج الوسيطة بصيغة JSON، والتقريرين. وكل رقم في هذه الصفحة يخرج من ذلك الكود.</p>
-
-<h2>المراجع</h2>
-<div class="ref">Hamouda, M.A. et al. (2023). Reliability of GPM IMERG satellite precipitation data for modelling flash flood events in selected watersheds in the UAE. <i>Remote Sensing</i> 15(16), 3991.</div>
-<div class="ref">Nobre, A.D. et al. (2016). HAND contour: a new proxy predictor of inundation extent. <i>Hydrological Processes</i> 30(2), 320–333.</div>
-<div class="ref">USDA-NRCS (1986). <i>Urban Hydrology for Small Watersheds</i>, TR-55.</div>
-<div class="ref">Poggio, L. et al. (2021). SoilGrids 2.0. <i>SOIL</i> 7, 217–240.</div>
-<div class="ref">Copernicus DEM GLO-30 — © DLR وAirbus DS (2022). ESA WorldCover 2021 v200. ERA5 وMERRA-2 عبر Open-Meteo وNASA POWER. بيانات الخرائط © مساهمو OpenStreetMap، رخصة ODbL.</div>
-
-</div>
-
-<footer><div class="wrap">
-  دراسة توضيحية على بيانات مفتوحة · إعداد محمد أمير · ديسمبر 2026 ·
-  <a href="portfolio.html" style="color:var(--accent)">العودة إلى الأعمال</a>
-</div></footer>
-
+<header class="topbar"><div class="shell"><a class="brand" href="portfolio.html">محمد أمير <span>· هندسة الموارد المائية</span></a><nav><a href="#results">النتائج</a><a href="#check">تحقّق HEC-HMS</a><a href="#method">المنهجية</a><a href="#limits">الحدود</a><a class="lang" href="wadi-ham-flood-study.html" lang="en" hreflang="en">English</a></nav></div></header><section class="hero"><div class="shell"><div class="kicker">دراسة حالة · هندسة الموارد المائية</div><h1>نمذجة الفيضان المفاجئ لوادي حام في الفجيرة</h1><p class="lede">وادٍ جبلي شديد الانحدار على خليج عمان، من حد الحوض إلى عمق الغمر، على بيانات مفتوحة وبايثون مفتوح المصدر.</p><div class="meta"><div><b>الموقع</b> الفجيرة، الإمارات العربية المتحدة</div><div><b>دورات الرجوع</b> 10 و25 و50 و100 سنة</div><div><b>السلسلة</b> نموذج الارتفاع ← عاصفة التصميم ← الجريان ← الغمر</div><div><b>البرامج</b> QGIS 4.2.2 · HEC-HMS 4.14 · بايثون</div></div><div class="kpis"><div class="kpi"><b>205.2 كم²</b><span>مساحة الحوض</span></div><div class="kpi"><b>43.9 كم</b><span>طول المجرى الرئيسي</span></div><div class="kpi"><b>59.6</b><span>رقم المنحنى الموزون بالمساحة</span></div><div class="kpi"><b>225 م³/ث</b><span>ذروة 100 سنة، 92–408 حسب الطريقة</span></div><div class="kpi"><b>5.2 كم²</b><span>المساحة المغمورة لدورة 100 سنة</span></div></div><div class="note"><b>دراسة توضيحية على بيانات مفتوحة</b>هذا العمل موجود لإظهار سلسلة عمل كاملة قابلة لإعادة الإنتاج. وهو ليس مستند تصميم ولا دراسة معتمدة، ولا يجوز استخدامه في التصميم الهندسي أو تنظيم استخدام الأراضي أو تشغيل السدود أو التخطيط للطوارئ. النموذج الهيدرولوجي غير معاير على تصريفات مرصودة، والسدان الموجودان على الوادي غير ممثلين، والنموذج الهيدروليكي أحادي البعد.</div></div></section><main class="shell"><div style="margin-top:44px"><figure class="fig"><img src="img/wadi/fig03_flood.png" alt="عمق الفيضان وامتداده لحدث 100 سنة، مع ثلاث تكبيرات على طول الوادي، والمساحة المغمورة مقابل دورة الرجوع. الوادي محفور في تضاريس شديدة الانحدار، فيبقى الفيضان داخ" loading="lazy"><figcaption class="cap"><b>عمق الفيضان وامتداده لحدث 100 سنة</b>، مع ثلاث تكبيرات على طول الوادي، والمساحة المغمورة مقابل دورة الرجوع. الوادي محفور في تضاريس شديدة الانحدار، فيبقى الفيضان داخل ممر ضيق ويزداد عمقاً بدل أن ينتشر.</figcaption></figure></div><div style="margin-top:30px"><p>يصرّف وادي حام السفوح الغربية لجبال الحجر ليصل إلى خليج عمان عند الفجيرة. وهو من أكبر أودية الإمارات العربية المتحدة، ويمتد نحو 30 كم من مصافي إلى السد الواقع فوق المدينة. ويقع على الوادي سدان للتغذية الجوفية، سد وادي حام (16B) وسد حام (16C)، وكلاهما مرصود في خرائط الشوارع المفتوحة.</p><p>الحوض شديد الانحدار: 1,101 م فرق منسوب على 205.2 كم²، ومتوسط ميل 0.28 م/م، ومجرى رئيسي طوله 43.9 كم ينزل من 1,111 م إلى السهل الساحلي. وهذا هو الإعداد الهيدرولوجي المعاكس للسهل الفيضي المنخفض في دراسة تبوك السابقة، وهو سبب نشر هذه الدراسة. وقد وقعت عاصفة أبريل 2024 على هذا الساحل: تُظهر إعادة تحليل ERA5 المستخدمة هنا 63.9 مم في 24 ساعة عند الفجيرة يوم 16 أبريل 2024، وأكبر مجموع في السجل الممتد 44 سنة عند هذه النقطة 126.6 مم.</p></div><section class="sec"><div class="sec-head"><span class="sec-num">01 · النتائج</span><h2 id="01">ما تنتجه عواصف التصميم</h2></div><div class="chartbox"><svg class="chart" viewBox="0 0 760 380" role="img" aria-label="ذروة التصريف مقابل دورة الرجوع"><line x1="66" y1="326.0" x2="694" y2="326.0" stroke="#e6ecf1" stroke-width="1"/><text x="56" y="330.0" text-anchor="end" class="ax">10</text><line x1="66" y1="273.6" x2="694" y2="273.6" stroke="#e6ecf1" stroke-width="1"/><text x="56" y="277.6" text-anchor="end" class="ax">20</text><line x1="66" y1="204.2" x2="694" y2="204.2" stroke="#e6ecf1" stroke-width="1"/><text x="56" y="208.2" text-anchor="end" class="ax">50</text><line x1="66" y1="151.8" x2="694" y2="151.8" stroke="#e6ecf1" stroke-width="1"/><text x="56" y="155.8" text-anchor="end" class="ax">100</text><line x1="66" y1="99.3" x2="694" y2="99.3" stroke="#e6ecf1" stroke-width="1"/><text x="56" y="103.3" text-anchor="end" class="ax">200</text><line x1="66" y1="30.0" x2="694" y2="30.0" stroke="#e6ecf1" stroke-width="1"/><text x="56" y="34.0" text-anchor="end" class="ax">500</text><line x1="66.0" y1="30" x2="66.0" y2="326" stroke="#e6ecf1" stroke-width="1"/><text x="66.0" y="348" text-anchor="middle" class="ax">10</text><line x1="315.9" y1="30" x2="315.9" y2="326" stroke="#e6ecf1" stroke-width="1"/><text x="315.9" y="348" text-anchor="middle" class="ax">25</text><line x1="505.0" y1="30" x2="505.0" y2="326" stroke="#e6ecf1" stroke-width="1"/><text x="505.0" y="348" text-anchor="middle" class="ax">50</text><line x1="694.0" y1="30" x2="694.0" y2="326" stroke="#e6ecf1" stroke-width="1"/><text x="694.0" y="348" text-anchor="middle" class="ax">100</text><rect x="687.0" y="45.4" width="14" height="112.7" fill="#b8722c" opacity="0.18" rx="7"/><line x1="694.0" y1="45.4" x2="694.0" y2="158.1" stroke="#b8722c" stroke-width="1.6"/><line x1="688.0" y1="45.4" x2="700.0" y2="45.4" stroke="#b8722c" stroke-width="1.6"/><line x1="688.0" y1="158.1" x2="700.0" y2="158.1" stroke="#b8722c" stroke-width="1.6"/><text x="706.0" y="49.4" class="an sand">408</text><text x="706.0" y="162.1" class="an sand">92</text><path d="M 66.0 300.5 L 315.9 213.9 L 505.0 143.2 L 694.0 90.4" fill="none" stroke="#0b3d63" stroke-width="2.6" stroke-linejoin="round"/><circle cx="66.0" cy="300.5" r="5.2" fill="#ffffff" stroke="#0b3d63" stroke-width="2.6"/><text x="66.0" y="287.5" text-anchor="middle" class="vl">14</text><circle cx="315.9" cy="213.9" r="5.2" fill="#ffffff" stroke="#0b3d63" stroke-width="2.6"/><text x="315.9" y="200.9" text-anchor="middle" class="vl">44</text><circle cx="505.0" cy="143.2" r="5.2" fill="#ffffff" stroke="#0b3d63" stroke-width="2.6"/><text x="505.0" y="130.2" text-anchor="middle" class="vl">112</text><circle cx="694.0" cy="90.4" r="5.2" fill="#ffffff" stroke="#0b3d63" stroke-width="2.6"/><text x="694.0" y="77.4" text-anchor="middle" class="vl">225</text><text x="380.0" y="372" text-anchor="middle" class="axl">دورة الرجوع (سنة)</text><text x="18" y="178.0" text-anchor="middle" class="axl" transform="rotate(-90 18 178.0)">ذروة التصريف (م³/ث)</text></svg><div class="cap"><b>ذروة التصريف عند المخرج مقابل دورة الرجوع</b> من سلسلة بايثون. الشريط المظلل هو المدى الذي تأخذه إجابة 100 سنة عند اختيار رقم منحنى أو صيغة زمن تركيز مختلفة، من 92 إلى 408 م³/ث.</div></div><div class="tblwrap"><table><thead><tr><th>دورة الرجوع</th><th>مطر 24 ساعة</th><th>ذروة التصريف</th><th>حجم الجريان</th><th>المساحة المغمورة</th><th>أقصى عمق</th></tr></thead><tbody><tr><td>10 سنة</td><td>52.6 مم</td><td>14 م³/ث</td><td>0.4 مليون م³</td><td>3.5 كم²</td><td>0.5 م</td></tr><tr><td>25 سنة</td><td>76.1 مم</td><td>44 م³/ث</td><td>1.7 مليون م³</td><td>4.1 كم²</td><td>0.9 م</td></tr><tr><td>50 سنة</td><td>97.8 مم</td><td>112 م³/ث</td><td>3.5 مليون م³</td><td>4.6 كم²</td><td>1.6 م</td></tr><tr class="key"><td>100 سنة</td><td>123.7 مم</td><td>225 م³/ث</td><td>6.3 مليون م³</td><td>5.2 كم²</td><td>2.1 م</td></tr></tbody></table></div><p class="tcap">فيضان التصميم لكل دورة رجوع في حوض وادي حام، سلسلة مطر ERA5. صف الـ100 سنة هو الحالة التي تُنقل عبر بقية الصفحة.</p><p>يرتفع معامل الجريان من 0.03 عند حدث 10 سنوات إلى 0.25 عند حدث 100 سنة. وتحت نحو 34 مم من مطر 24 ساعة يأخذ الاقتراح الأولي العاصفة كلها، فينتج حوض مساحته 205.2 كم² ماءً قليلاً جداً عند دورة 10 سنوات. ثم ترتفع الذروة 16 ضعفاً عبر المدى، مدفوعةً بهذه العتبة لا بعمق العاصفة وحده.</p><div class="chartbox"><svg class="chart" viewBox="0 0 760 300" role="img" aria-label="المساحة المغمورة وأقصى عمق مقابل دورة الرجوع"><line x1="58" y1="256.0" x2="358" y2="256.0" stroke="#e6ecf1" stroke-width="1"/><text x="48" y="260.0" text-anchor="end" class="ax">0</text><line x1="58" y1="188.7" x2="358" y2="188.7" stroke="#e6ecf1" stroke-width="1"/><text x="48" y="192.7" text-anchor="end" class="ax">2</text><line x1="58" y1="121.3" x2="358" y2="121.3" stroke="#e6ecf1" stroke-width="1"/><text x="48" y="125.3" text-anchor="end" class="ax">4</text><line x1="58" y1="54.0" x2="358" y2="54.0" stroke="#e6ecf1" stroke-width="1"/><text x="48" y="58.0" text-anchor="end" class="ax">6</text><text x="58.0" y="278" text-anchor="middle" class="ax">10</text><text x="177.4" y="278" text-anchor="middle" class="ax">25</text><text x="267.7" y="278" text-anchor="middle" class="ax">50</text><text x="358.0" y="278" text-anchor="middle" class="ax">100</text><path d="M 58.0 138.2 L 177.4 118.0 L 267.7 101.1 L 358.0 80.9" fill="none" stroke="#0b3d63" stroke-width="2.6" stroke-linejoin="round"/><circle cx="58.0" cy="138.2" r="4.6" fill="#ffffff" stroke="#0b3d63" stroke-width="2.4"/><text x="67.0" y="129.2" text-anchor="start" class="vl">3.5</text><circle cx="177.4" cy="118.0" r="4.6" fill="#ffffff" stroke="#0b3d63" stroke-width="2.4"/><text x="177.4" y="106.0" text-anchor="middle" class="vl">4.1</text><circle cx="267.7" cy="101.1" r="4.6" fill="#ffffff" stroke="#0b3d63" stroke-width="2.4"/><text x="267.7" y="89.1" text-anchor="middle" class="vl">4.6</text><circle cx="358.0" cy="80.9" r="4.6" fill="#ffffff" stroke="#0b3d63" stroke-width="2.4"/><text x="358.0" y="68.9" text-anchor="middle" class="vl">5.2</text><text x="208.0" y="24" text-anchor="middle" class="axl">المساحة المغمورة (كم²)</text><text x="208.0" y="294" text-anchor="middle" class="ax">دورة الرجوع (سنة)</text><line x1="430" y1="256.0" x2="730" y2="256.0" stroke="#e6ecf1" stroke-width="1"/><text x="420" y="260.0" text-anchor="end" class="ax">0</text><line x1="430" y1="215.6" x2="730" y2="215.6" stroke="#e6ecf1" stroke-width="1"/><text x="420" y="219.6" text-anchor="end" class="ax">0.5</text><line x1="430" y1="175.2" x2="730" y2="175.2" stroke="#e6ecf1" stroke-width="1"/><text x="420" y="179.2" text-anchor="end" class="ax">1</text><line x1="430" y1="134.8" x2="730" y2="134.8" stroke="#e6ecf1" stroke-width="1"/><text x="420" y="138.8" text-anchor="end" class="ax">1.5</text><line x1="430" y1="94.4" x2="730" y2="94.4" stroke="#e6ecf1" stroke-width="1"/><text x="420" y="98.4" text-anchor="end" class="ax">2</text><line x1="430" y1="54.0" x2="730" y2="54.0" stroke="#e6ecf1" stroke-width="1"/><text x="420" y="58.0" text-anchor="end" class="ax">2.5</text><text x="430.0" y="278" text-anchor="middle" class="ax">10</text><text x="549.4" y="278" text-anchor="middle" class="ax">25</text><text x="639.7" y="278" text-anchor="middle" class="ax">50</text><text x="730.0" y="278" text-anchor="middle" class="ax">100</text><path d="M 430.0 215.6 L 549.4 183.3 L 639.7 126.7 L 730.0 86.3" fill="none" stroke="#2f7f95" stroke-width="2.6" stroke-linejoin="round"/><circle cx="430.0" cy="215.6" r="4.6" fill="#ffffff" stroke="#2f7f95" stroke-width="2.4"/><text x="439.0" y="206.6" text-anchor="start" class="vl">0.5</text><circle cx="549.4" cy="183.3" r="4.6" fill="#ffffff" stroke="#2f7f95" stroke-width="2.4"/><text x="549.4" y="171.3" text-anchor="middle" class="vl">0.9</text><circle cx="639.7" cy="126.7" r="4.6" fill="#ffffff" stroke="#2f7f95" stroke-width="2.4"/><text x="639.7" y="114.7" text-anchor="middle" class="vl">1.6</text><circle cx="730.0" cy="86.3" r="4.6" fill="#ffffff" stroke="#2f7f95" stroke-width="2.4"/><text x="730.0" y="74.3" text-anchor="middle" class="vl">2.1</text><text x="580.0" y="24" text-anchor="middle" class="axl">أقصى عمق (م)</text><text x="580.0" y="294" text-anchor="middle" class="ax">دورة الرجوع (سنة)</text></svg><div class="cap"><b>المساحة المغمورة وأقصى عمق مقابل دورة الرجوع.</b> المساحة تنمو ببطء من 3.5 إلى 5.2 كم²، بينما يتضاعف العمق أربع مرات من 0.5 إلى 2.1 م: الفيضان يملأ الممر نفسه أعمق بدل أن ينتشر.</div></div><figure class="fig"><img src="img/wadi/fig05_hydrograph.png" alt="الهيدروغرافات المحاكاة عند المخرج لدورات الرجوع الأربع من منتجي الأمطار. الفرق بين المنتجين أكبر من أي خيار داخل النموذج الهيدرولوجي." loading="lazy"><figcaption class="cap"><b>الهيدروغرافات المحاكاة عند المخرج لدورات الرجوع الأربع</b> من منتجي الأمطار. الفرق بين المنتجين أكبر من أي خيار داخل النموذج الهيدرولوجي.</figcaption></figure></section><section class="sec"><div class="sec-head"><span class="sec-num">02 · التحقّق</span><h2 id="02">تحقّق مقابل HEC-HMS</h2></div><p>السلسلة أعلاه مكتوبة ببايثون. وللتحقق من خطوة المطر إلى الهيدروغراف في برنامج يستطيع المراجع فتحه، شُغِّلت عواصف التصميم نفسها في HEC-HMS 4.14 (البناء الرسمي لنظام لينكس). يُغذّى HEC-HMS بهيدروغراف الفائض من طريقة رقم المنحنى نفسه، واحداً لكل حوض فرعي ولكل فترة عودة، مع ضبط طريقة الفواقد على None، فيكون الجريان الداخل إليه هو بالضبط الجريان الذي أنتجته طريقة رقم المنحنى. ولا يختلف المحركان إلا في الهيدروغراف الوحدوي: لابعدي SCS في بايثون، وكلارك في HEC-HMS مع زمن تركيز من جياندوتي ومعامل خزن يساوي 0.5 Tc.</p><div class="chartbox"><div class="legend"><span><i style="background:#2f7f95"></i>بايثون، هيدروغراف SCS الوحدوي</span><span><i style="background:#b8722c"></i>HEC-HMS 4.14، هيدروغراف كلارك</span></div><svg class="chart" viewBox="0 0 760 344" role="img" aria-label="ذروة التصريف من بايثون ومن HEC-HMS عند كل دورة رجوع"><line x1="62" y1="288.0" x2="736" y2="288.0" stroke="#e6ecf1" stroke-width="1"/><text x="52" y="292.0" text-anchor="end" class="ax">0</text><line x1="62" y1="239.2" x2="736" y2="239.2" stroke="#e6ecf1" stroke-width="1"/><text x="52" y="243.2" text-anchor="end" class="ax">50</text><line x1="62" y1="190.3" x2="736" y2="190.3" stroke="#e6ecf1" stroke-width="1"/><text x="52" y="194.3" text-anchor="end" class="ax">100</text><line x1="62" y1="141.5" x2="736" y2="141.5" stroke="#e6ecf1" stroke-width="1"/><text x="52" y="145.5" text-anchor="end" class="ax">150</text><line x1="62" y1="92.6" x2="736" y2="92.6" stroke="#e6ecf1" stroke-width="1"/><text x="52" y="96.6" text-anchor="end" class="ax">200</text><line x1="62" y1="43.8" x2="736" y2="43.8" stroke="#e6ecf1" stroke-width="1"/><text x="52" y="47.8" text-anchor="end" class="ax">250</text><rect x="107.2" y="274.6" width="34" height="13.4" fill="#2f7f95" rx="3"/><text x="124.2" y="266.6" text-anchor="middle" class="vl">13.7</text><rect x="151.2" y="274.5" width="34" height="13.5" fill="#b8722c" rx="3"/><text x="168.2" y="266.5" text-anchor="middle" class="vl">13.8</text><text x="146.2" y="246.5" text-anchor="middle" class="an sand" direction="ltr">+0.7%</text><text x="146.2" y="310" text-anchor="middle" class="ax">10</text><rect x="275.8" y="245.1" width="34" height="42.9" fill="#2f7f95" rx="3"/><text x="292.8" y="237.1" text-anchor="middle" class="vl">43.9</text><rect x="319.8" y="240.6" width="34" height="47.4" fill="#b8722c" rx="3"/><text x="336.8" y="232.6" text-anchor="middle" class="vl">48.5</text><text x="314.8" y="212.6" text-anchor="middle" class="an sand" direction="ltr">+10.5%</text><text x="314.8" y="310" text-anchor="middle" class="ax">25</text><rect x="444.2" y="178.5" width="34" height="109.5" fill="#2f7f95" rx="3"/><text x="461.2" y="170.5" text-anchor="middle" class="vl">112.1</text><rect x="488.2" y="172.2" width="34" height="115.8" fill="#b8722c" rx="3"/><text x="505.2" y="164.2" text-anchor="middle" class="vl">118.5</text><text x="483.2" y="144.2" text-anchor="middle" class="an sand" direction="ltr">+5.7%</text><text x="483.2" y="310" text-anchor="middle" class="ax">50</text><rect x="612.8" y="68.3" width="34" height="219.7" fill="#2f7f95" rx="3"/><text x="629.8" y="60.3" text-anchor="middle" class="vl">224.9</text><rect x="656.8" y="60.2" width="34" height="227.8" fill="#b8722c" rx="3"/><text x="673.8" y="52.2" text-anchor="middle" class="vl">233.2</text><text x="651.8" y="32.2" text-anchor="middle" class="an sand" direction="ltr">+3.7%</text><text x="651.8" y="310" text-anchor="middle" class="ax">100</text><text x="399.0" y="336" text-anchor="middle" class="axl">دورة الرجوع (سنة)</text><text x="16" y="161.0" text-anchor="middle" class="axl" transform="rotate(-90 16 161.0)">ذروة التصريف (م³/ث)</text></svg><div class="cap"><b>ذروة التصريف من المحركين عند كل دورة رجوع.</b> على جريان متطابق يعطي هيدروغراف كلارك الوحدوي ذروة أعلى من الهيدروغراف اللابعدي لـ SCS بنسبة 0.7 إلى 10.5 في المئة، وتضيق الفجوة مع كبر الحدث.</div></div><div class="tblwrap"><table><thead><tr><th>فترة العودة</th><th>بايثون SCS</th><th>HEC-HMS كلارك</th><th>الفرق</th><th>الحجم، بايثون</th><th>الحجم، HEC-HMS</th></tr></thead><tbody><tr><td>10 سنوات</td><td>13.7 م³/ث</td><td>13.8 م³/ث</td><td>+0.7%</td><td>0.36 مليون م³</td><td>0.41 مليون م³</td></tr><tr><td>25 سنة</td><td>43.9 م³/ث</td><td>48.5 م³/ث</td><td>+10.5%</td><td>1.67 مليون م³</td><td>1.73 مليون م³</td></tr><tr><td>50 سنة</td><td>112.1 م³/ث</td><td>118.5 م³/ث</td><td>+5.7%</td><td>3.51 مليون م³</td><td>3.55 مليون م³</td></tr><tr><td>100 سنة</td><td>224.9 م³/ث</td><td>233.2 م³/ث</td><td>+3.7%</td><td>6.27 مليون م³</td><td>6.29 مليون م³</td></tr></tbody></table></div><p class="tcap">ذروة التصريف وحجم الجريان من سلسلة بايثون SCS ومن HEC-HMS 4.14 بتحويل كلارك.</p><p>تتفق الأحجام داخل 2 في المئة، وهذا لازم لأن مطر الفائض هو المدخل نفسه لكلا المحركين. وما يختبره التحقق هو التحويل: على جريان متطابق يعطي هيدروغراف كلارك الوحدوي ذروة أعلى من الهيدروغراف اللابعدي لـ SCS بنسبة تتراوح بين 0.7 و10.5 في المئة، وتضيق الفجوة مع كبر الحدث. فهو تحقّق من التحويل، لا تحقّق مستقل من السلسلة كلها.</p><p>شغّل HEC-HMS طريقة كلارك بدل الهيدروغراف الوحدوي لـ SCS لأن بنود طريقة SCS لا تبقى عند كتابتها في ملف حوضه خارج واجهة البرنامج نفسه؛ وبدل التحايل على ذلك بتحرير الملف يدوياً، نُقلت المعاملات من رقم المنحنى نفسه وزمن التركيز نفسه، فيبقى التحقق ذا معنى. وملفات المشروع ونماذج الحوض والأرصاد والتحكم وسجلات HEC نفسها محفوظة مع الدراسة تحت <code>hms/WadiHam/</code>.</p></section><section class="sec"><div class="sec-head"><span class="sec-num">03 · المنهجية</span><h2 id="03">كيف أُنتجت الأرقام</h2></div><figure class="fig"><img src="img/wadi/fig01_basin.png" alt="حوض الدراسة: حد الحوض وشبكة التصريف والمخرج والسدان وخط منتصف الوادي من خرائط الشوارع المفتوحة. الارتفاعات من Copernicus GLO-30." loading="lazy"><figcaption class="cap"><b>حوض الدراسة:</b> حد الحوض وشبكة التصريف والمخرج والسدان وخط منتصف الوادي من خرائط الشوارع المفتوحة. الارتفاعات من Copernicus GLO-30.</figcaption></figure><div class="cards" style="margin-top:22px"><div class="card"><h4>الهيدرولوجيا</h4><ul><li>رسم الحوض على نموذج ارتفاع 90 م بملء الأولوية وتوجيه D8، وأخذ المساحة من مضلع UTM 40N لا من عدد الخلايا، لأن الحد المتدرج للشبكة يبالغ في المساحة على التضاريس المنحدرة.</li><li>أرقام المنحنى من ESA WorldCover 2021 وقوام SoilGrids محوّلاً إلى مجموعات تربة هيدرولوجية، مع قيم جدول TR-55 رقم 2-2 عند حالة رطوبة سابقة II.</li><li>أعماق 24 ساعة العظمى سنوياً على مدى 44 سنة من منتجين مستقلين، ERA5 وMERRA-2، مطابقة بتوزيع القيم المتطرفة المعمم، ثم موزعة بنمط SCS من النوع الثاني.</li><li>فواقد رقم المنحنى مع اقتراح أولي 0.2 S، تُدمج مع الهيدروغراف الوحدوي اللابعدي لـ SCS، وزمن التركيز من جياندوتي.</li></ul></div><div class="card"><h4>الهيدروليكا</h4><ul><li>لا يتوفر بناء صالح لـ HEC-RAS هنا، لذا يعتمد الجزء الهيدروليكي على بديل مفتوح: الارتفاع فوق أقرب مجرى (HAND، نوبري وآخرون 2016).</li><li>41 مقطعاً طول كل منها 1.2 كم على 49.5 كم من المجرى، ولكل مقطع منحنى تصنيف تركيبي من مقطع عرضي حقيقي بدقة 30 م عمودي على الوادي ومحدود بأرض الوادي.</li><li>معادلة مانينغ عند n = 0.045، وعمق نظامي، وميل المقطع المحلي.</li><li>العمق في كل خلية = منسوب الماء ناقص قيمة HAND، داخل 600 م من خط المنتصف.</li></ul></div></div><div style="margin-top:22px"><figure class="fig"><img src="img/wadi/fig02_cn.png" alt="الغطاء الأرضي وشبكة أرقام المنحنى الناتجة. الحوض 95.04% عارٍ أو متفرق و3.53% مبني، على تربة 72.47% مجموعة A و27.53% مجموعة B، ولهذا رقم المنحنى الموزون بالمساحة" loading="lazy"><figcaption class="cap"><b>الغطاء الأرضي وشبكة أرقام المنحنى الناتجة.</b> الحوض 95.04% عارٍ أو متفرق و3.53% مبني، على تربة 72.47% مجموعة A و27.53% مجموعة B، ولهذا رقم المنحنى الموزون بالمساحة 59.6 فقط.</figcaption></figure></div><div style="margin-top:22px"><figure class="fig"><img src="img/wadi/fig04_xsections.png" alt="ثلاثة مقاطع عرضية تمثيلية مع مناسيب الماء المحاكاة. المقطع الضيق في أعالي الجبال والمقطع العريض الضحل على السهل الساحلي يتصرفان تصرفاً مختلفاً جداً تحت التصريف " loading="lazy"><figcaption class="cap"><b>ثلاثة مقاطع عرضية تمثيلية مع مناسيب الماء المحاكاة.</b> المقطع الضيق في أعالي الجبال والمقطع العريض الضحل على السهل الساحلي يتصرفان تصرفاً مختلفاً جداً تحت التصريف نفسه.</figcaption></figure></div><h3>أي برنامج أنتج أي رقم</h3><p>تهيئة نموذج الارتفاع وملء المنخفضات واتجاهات الجريان وشبكة الميل تأتي من QGIS 4.2.2 (<code>qgis_process</code>، خوارزميات أصلية)، وملف المشروع وسجل المعالجة محفوظان مع الدراسة تحت <code>qgis/</code>. أما رسم الحوض وشبكة أرقام المنحنى ومطابقة القيم العظمى وخطوة الغمر فهي بايثون، ومعلَّمة كذلك لأن بناء QGIS المستخدم هنا لا يعرض خوارزمية تراكم الجريان. وتأتي ذروة التصريف من المحركين أعلاه. ولا يوجد تشغيل لـ HEC-RAS: لا يتوفر بناء لينكس منه هنا، لذا فمساحة الغمر حساب تضاريسي كما تقول الحدود.</p></section><section class="sec"><div class="sec-head"><span class="sec-num">04 · البيانات</span><h2 id="04">كل مدخل مفتوح</h2></div><p>كل مدخل مفتوح ولا يحتاج مفتاحاً: Copernicus DEM GLO-30 للتضاريس، وESA WorldCover 2021 للغطاء الأرضي، وSoilGrids v2.0 لقوام التربة، ومطر ERA5 وMERRA-2 اليومي من أرشيف Open-Meteo وواجهة NASA POWER، وخرائط الشوارع المفتوحة لمسار الوادي والسدود. لا شيء مشترى أو مرخّص.</p><div class="chips"><span>Copernicus DEM GLO-30</span><span>ESA WorldCover 2021</span><span>SoilGrids v2.0</span><span>ERA5</span><span>MERRA-2</span><span>أرشيف Open-Meteo</span><span>NASA POWER</span><span>خرائط الشوارع المفتوحة</span></div><p>المساحة المنشورة لوادي حام 221.11 كم² (حمودة وآخرون 2023). والمساحة المرسومة هنا 205.2 كم² أصغر بنسبة 7%، وهو حجم الفرق المتوقع بين رسمي D8 على نموذجي ارتفاع مختلفين.</p></section><section class="sec"><div class="sec-head"><span class="sec-num">05 · الحدود</span><h2 id="05">ما لا تفعله هذه الدراسة</h2></div><p>مذكورة بصراحة النتائج نفسها. البند الأول يحرّك إجابة 100 سنة أكثر من أي خيار داخل النموذج.</p><div class="chartbox"><svg class="chart" viewBox="0 0 760 250" role="img" aria-label="مدى ذروة 100 سنة تحت اختيارات طريقة مختلفة"><rect x="442.8" y="67.0" width="236.0" height="22" fill="#b8722c" opacity="0.16" rx="11"/><line x1="442.8" y1="78" x2="678.7" y2="78" stroke="#b8722c" stroke-width="2.4"/><circle cx="442.8" cy="78" r="4.6" fill="#b8722c"/><circle cx="678.7" cy="78" r="4.6" fill="#b8722c"/><text x="108.0" y="83.0" text-anchor="middle" class="axl">اختيار رقم المنحنى</text><text x="431.8" y="60.0" text-anchor="middle" class="an" fill="#b8722c">225</text><text x="694.7" y="60.0" class="an" fill="#b8722c">408</text><rect x="271.3" y="127.0" width="122.5" height="22" fill="#2f7f95" opacity="0.16" rx="11"/><line x1="271.3" y1="138" x2="393.8" y2="138" stroke="#2f7f95" stroke-width="2.4"/><circle cx="271.3" cy="138" r="4.6" fill="#2f7f95"/><circle cx="393.8" cy="138" r="4.6" fill="#2f7f95"/><text x="108.0" y="143.0" text-anchor="middle" class="axl">صيغة زمن التركيز</text><text x="260.3" y="120.0" text-anchor="middle" class="an" fill="#2f7f95">92</text><text x="409.8" y="120.0" class="an" fill="#2f7f95">187</text><line x1="442.8" y1="28" x2="442.8" y2="208" stroke="#0b3d63" stroke-width="1.4" stroke-dasharray="4 4"/><text x="442.8" y="20" text-anchor="middle" class="an" fill="#0b3d63">الحالة الأساسية 225</text><line x1="281.6" y1="208" x2="281.6" y2="214" stroke="#b9c6d1" stroke-width="1"/><text x="281.6" y="232" text-anchor="middle" class="ax">100</text><line x1="410.5" y1="208" x2="410.5" y2="214" stroke="#b9c6d1" stroke-width="1"/><text x="410.5" y="232" text-anchor="middle" class="ax">200</text><line x1="539.5" y1="208" x2="539.5" y2="214" stroke="#b9c6d1" stroke-width="1"/><text x="539.5" y="232" text-anchor="middle" class="ax">300</text><line x1="668.4" y1="208" x2="668.4" y2="214" stroke="#b9c6d1" stroke-width="1"/><text x="668.4" y="232" text-anchor="middle" class="ax">400</text><text x="475.0" y="248" text-anchor="middle" class="ax">ذروة التصريف لـ100 سنة (م³/ث)</text></svg><div class="cap"><b>مقدار تحرّك ذروة 100 سنة مع اختيارات الطريقة.</b> اختيار رقم المنحنى يحرّكها من 225 إلى 408 م³/ث، واختيار صيغة زمن التركيز من 187 إلى 92 م³/ث. والمديان أوسع من الفرق بين منتجي الأمطار.</div></div><div class="limits" style="margin-top:18px"><div class="limit"><b>لا معايرة.</b><p>لم يُستخدم أي سجل مرصود للتصريف أو المنسوب أو الغمر. واختيار رقم المنحنى يحرّك ذروة 100 سنة من 225 إلى 408 م³/ث، واختيار صيغة زمن التركيز من 187 إلى 92 م³/ث؛ وكلاهما أكبر من الفرق بين منتجي الأمطار.</p></div><div class="limit"><b>السدود غير ممثلة.</b><p>لا تتوفر بيانات عامة لمناسيب هدارات السدين أو منحنيات سعتهما أو قواعد تشغيلهما، فعاملا كأنهما يمرران الفيضان كاملاً. وبذلك تكون الذروات والمساحات أدناهما متحفظة، والتخميد الفعلي غير معروف.</p></div><div class="limit"><b>مطر من إعادة التحليل.</b><p>ERA5 وMERRA-2 نموذجان شبكيان لا محطات، وكلاهما يملّس الخلايا الحملية. وعاصفة أبريل 2024 تُظهر الحجم: 63.9 مم في خلية ERA5 مقابل مبالغ أكبر كثيراً على الأرض. والأعماق هنا مرجحة لأن تكون منخفضة في أشد الأحداث.</p></div><div class="limit"><b>مدة واحدة.</b><p>لا تُقيَّم إلا عواصف 24 ساعة، والفيضانات المفاجئة في جبال الحجر تأتي من عواصف من ساعات قليلة، والمدة الأقصر ترفع الذروة.</p></div><div class="limit"><b>التربة.</b><p>مجموعات التربة من شبكة SoilGrids بدقة 250 م لا من مسح تربة. والسفوح الصخرية الضحلة التي تسلك كمجموعة D غير ممثلة، ولهذا رقم المنحنى منخفض.</p></div><div class="limit"><b>الهيدروليكا.</b><p>عمق نظامي أحادي البعد: لا تأثير رجوع ولا تأثيرات ثنائية البعد ولا جسور أو عبارات أو مبانٍ ولا نقل رواسب. وطريقة HAND تقلل انتشار الماء على المراوح المنبسطة.</p></div><div class="limit"><b>الدقة.</b><p>لا يستطيع نموذج 30 م تمثيل مجرى عرضه أمتار قليلة، فالعمق والامتداد تقريبيان بحدود بضع خلايا.</p></div></div></section><section class="sec"><div class="sec-head"><span class="sec-num">06 · المصدر</span><h2 id="06">من أين تأتي الأرقام</h2></div><p>كل رقم في هذه الصفحة يخرج من السلسلة الموصوفة أعلاه: تهيئة التضاريس في QGIS 4.2.2، والمطر-جريان والغمر في بايثون، وتحقّق ذروة التصريف في HEC-HMS 4.14. وملف مشروع QGIS وملفات مشروع HEC-HMS وسجلاته، والنتائج الوسيطة، والتقريران الكاملان محفوظة مع الدراسة ومتاحة عند الطلب.</p><div class="cta"><a class="btn" href="mailto:engmohamed.amir101@gmail.com">اطلب التقرير الكامل</a><a class="btn ghost" href="portfolio.html">أعمال أخرى</a></div><h3>المراجع</h3><div class="refs"><p>Hamouda, M.A., Hinge, G., Yemane, H.S., Al Mosteka, H., Makki, M., Mohamed, M.M. (2023). Reliability of GPM IMERG satellite precipitation data for modelling flash flood events in selected watersheds in the UAE. <i>Remote Sensing</i> 15(16), 3991.</p><p>Nobre, A.D. et al. (2016). HAND contour: a new proxy predictor of inundation extent. <i>Hydrological Processes</i> 30(2), 320–333.</p><p>USDA-NRCS (1986). <i>Urban Hydrology for Small Watersheds</i>، TR-55، الطبعة الثانية.</p><p>Poggio, L. et al. (2021). SoilGrids 2.0. <i>SOIL</i> 7, 217–240.</p><p>Copernicus DEM GLO-30، © DLR وAirbus DS (2022). ESA WorldCover 2021 v200. ERA5 وMERRA-2 عبر أرشيف Open-Meteo وNASA POWER. بيانات الخرائط © مساهمو OpenStreetMap، رخصة ODbL.</p></div></section></main><footer><div class="shell"><span>محمد أمير · هندسة الموارد المائية · دراسة توضيحية على بيانات مفتوحة</span><span>Fujairah, UAE · 2026</span></div></footer><div class="lb" id="lb" hidden><button class="x" aria-label="Close">×</button><img alt=""></div><script>
+(function(){
+  var lb=document.getElementById('lb'),im=lb.querySelector('img');
+  document.querySelectorAll('.fig img').forEach(function(i){
+    i.addEventListener('click',function(){im.src=i.currentSrc||i.src;im.alt=i.alt||'';lb.hidden=false;});
+  });
+  lb.addEventListener('click',function(){lb.hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true;});
+})();
+</script>
 </body>
 </html>
